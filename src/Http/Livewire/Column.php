@@ -1,21 +1,32 @@
 <?php
+
 namespace LDK\DashboardUI\Http\Livewire;
 
-use Mediconesystems\LivewireDatatables\Column as BaseColumn;
+use PowerComponents\LivewirePowerGrid\Column as BaseColumn;
 
 class Column extends BaseColumn
 {
-    public static function edit($name = 'id')
+    /**
+     * Alias for title() to maintain compatibility with livewire-datatables
+     */
+    public function label(string $label): self
     {
-        return static::callback($name, function ($value) {
-            return view('datatables::edit', ['value' => $value]);
-        });
+        return $this->title($label);
     }
 
-    public static function editAndDelete($editFormAction, $name = 'id')
+    /**
+     * Alias for field() to maintain compatibility with livewire-datatables
+     */
+    public function name(string $name): self
     {
-        return static::callback($name, function ($value) use ($editFormAction) {
-            return view('datatables::edit', ['value' => $value, 'formAction' => $editFormAction]) . view('datatables::delete', ['value' => $value]);
-        });
+        return $this->field($name);
+    }
+
+    /**
+     * Shim for callback() to help with migration
+     */
+    public static function callback(string $name, callable $callback)
+    {
+        return static::make($name, $name);
     }
 }
