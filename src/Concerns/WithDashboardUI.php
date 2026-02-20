@@ -9,6 +9,10 @@ trait WithDashboardUI
 {
     public function reloadWindow()
     {
-        $this->dispatchBrowserEvent('windowReload');
+        if (method_exists($this, 'dispatch')) {
+            $this->dispatch('windowReload');
+        } else {
+            $this->dispatchBrowserEvent('windowReload');
+        }
     }
 }
