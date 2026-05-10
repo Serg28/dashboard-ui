@@ -21,7 +21,6 @@ class DashboardUIServiceProvider extends ServiceProvider
             'height' => 24,
         ]]);
 
-        $this->mergeConfigFrom(__DIR__ . '/../../config/livewire-datatables.php', 'livewire-datatables');
         $this->mergeConfigFrom(__DIR__.'/../../config/blade-javascript.php', 'blade-javascript');
         $this->mergeConfigFrom(__DIR__ . '/../../config/dashboard-ui.php', 'dashboard-ui');
 
@@ -68,13 +67,6 @@ class DashboardUIServiceProvider extends ServiceProvider
 
     protected function bindVendorViews(string $theme_views_path)
     {
-        /**
-         * Livewire datatables
-         * @see https://github.com/MedicOneSystems/livewire-datatables/blob/master/src/LivewireDatatablesServiceProvider.php#L24
-         */
-        $this->loadViewsFrom($theme_views_path . '/vendor/livewire/datatables', 'datatables');
-        $this->loadViewsFrom($theme_views_path . '/vendor/livewire/datatables/icons', 'icons');
-
         /**
          * Livewire select
          * @see https://github.com/asantibanez/livewire-select/blob/96f92438a3ca97eb0ca4b539a28c298688fb8362/src/LivewireSelectServiceProvider.php#L18

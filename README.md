@@ -1,87 +1,87 @@
-# LDK Package DashboardUI <!-- omit in toc -->
+# LDK Пакет DashboardUI <!-- omit in toc -->
 
-- [Requirement](#requirement)
-  - [Routes](#routes)
-- [Dashboard Theme Structure](#dashboard-theme-structure)
-  - [Layouts](#layouts)
-    - [Global properties](#global-properties)
-  - [Components](#components)
-    - [Widgets](#widgets)
-- [Resources](#resources)
+- [Вимоги](#вимоги)
+  - [Маршрути (Routes)](#маршрути-routes)
+- [Структура теми дашборду](#структура-теми-дашборду)
+  - [Шаблони (Layouts)](#шаблони-layouts)
+    - [Глобальні властивості](#глобальні-властивості)
+  - [Компоненти](#компоненти)
+    - [Віджети](#віджети)
+- [Ресурси](#ресурси)
 
-## Requirement
+## Вимоги
 
-### Routes
+### Маршрути (Routes)
 
 - **/logout**: `POST`
 
-## Dashboard Theme Structure
+## Структура теми дашборду
 
-Your theme should include the following structure
+Ваша тема повинна включати наступну структуру
 
-### Layouts
+### Шаблони (Layouts)
 
-- full
-- horizontal
-- blank
+- full (повний)
+- horizontal (горизонтальний)
+- blank (порожній)
 
-#### Global properties
+#### Глобальні властивості
 
-`header`: `= false` to hide header
-`menu`: `= false` to hide menu
+`header`: `= false`, щоб приховати заголовок
+`menu`: `= false`, щоб приховати меню
 
 ---
 
-### Components
+### Компоненти
 
-- badge
-  - `color`: primary, secondary, success, danger, warning, info, light, dark. Default is **light**
-  - `pill`: get rounded shape
-- form
-  - `action`: the url to submit
-  - `method`: default is `POST`
-- form-input
-  - **where `$slot` is the label and placeholder**
+- badge (значок)
+  - `color`: primary, secondary, success, danger, warning, info, light, dark. За замовчуванням **light**
+  - `pill`: отримати округлу форму
+- form (форма)
+  - `action`: url для відправки
+  - `method`: за замовчуванням `POST`
+- form-input (поле введення форми)
+  - **де `$slot` — це мітка (label) та плейсхолдер**
   - `name`
   - `required`
-  - `<x-slot name="before></x-slot>`
+  - `<x-slot name="before"></x-slot>`
   - `icon-before`
-  - `<x-slot name="after></x-slot>`
+  - `<x-slot name="after"></x-slot>`
   - `icon-after`
-  - `mask`: add text below the input
-  - `dir`: rtl or ltr
-- form-label
-  - `required`: default false
-- form-submit
-- card
+  - `mask`: додати текст під полем введення
+  - `dir`: rtl або ltr
+- form-label (мітка форми)
+  - `required`: за замовчуванням false
+- form-submit (кнопка відправки форми)
+- card (картка)
   - `title`
   - `subtitle`
   - `image`
   - `align`: center, left, right
-- button
-  - `color`: default **info**
-  - `size`: default **normal**
-  - `expand`: default **normal**
-  - `href`: convert to **<a> anchor tag**
-- login
-  - **$slot** will be added on the extra section
-  - `action`: form action to submit
+- button (кнопка)
+  - `color`: за замовчуванням **info**
+  - `size`: за замовчуванням **normal**
+  - `expand`: за замовчуванням **normal**
+  - `href`: перетворює на тег **<a> anchor**
+- login (вхід)
+  - **$slot** буде додано в додатковий розділ
+  - `action`: дія форми для відправки
   - `title`
   - `subtitle`
   - `email-input-name`
   - `password-input-name`
   - `remember-checkbox-name`
-- row
-- col
+- row (рядок)
+- col (колонка)
   - `size`
   - `md`
   - `lg`
 - flex
-  - `x`: in flex direction: start, end, center, between, around
-  - `y`: in opposite flex direction start, end, center, baseline, stretch
+  - `x`: у напрямку flex: start, end, center, between, around
+  - `y`: у протилежному напрямку flex: start, end, center, baseline, stretch
 
-#### Widgets
+#### Віджети
 
-- progress bar
-  - `value`: value of progress bar
+- progress bar (індикатор прогресу)
+  - `value`: значення індикатора прогресу
   - `color`
